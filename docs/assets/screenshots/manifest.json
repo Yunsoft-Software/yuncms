@@ -3,31 +3,31 @@
   "capturedAt": "2026-11-25",
   "source": "Studio and licensing screenshots use a clean install of YunCMS 2.1.4 release tarballs and synthetic data. The original Flow capture provenance is preserved.",
   "publishedRelease": {
-    "version": "2.1.4",
-    "gitTag": "v2.1.4",
-    "gitCommit": "6bb66f3fdfefe2f27bde7c2d96f9c494d1c2c45e",
-    "githubReleaseUrl": "https://github.com/Yunsoft-Software/yuncms/releases/tag/v2.1.4",
-    "bilingualDocsBundle": "docs/yuncms-docs-2.1.4/manifest.json",
+    "version": "2.1.5",
+    "gitTag": "v2.1.5",
+    "gitCommit": "d2afb5a7453f70970399cabdb1530dd020e6fb99",
+    "githubReleaseUrl": "https://github.com/Yunsoft-Software/yuncms/releases/tag/v2.1.5",
+    "bilingualDocsBundle": "docs/yuncms-docs-2.1.5/manifest.json",
     "npmPackages": {
       "@yunsoft/yuncms-extensions-sdk": {
-        "version": "2.1.4",
-        "tarball": "https://registry.npmjs.org/@yunsoft/yuncms-extensions-sdk/-/yuncms-extensions-sdk-2.1.4.tgz",
-        "integrity": "sha512-CwLVVVN7q7JJIV929okFHvELAsbiFn56SqkzCt4v6E6zGrYPqJ+myTEwU8jMxYbsndnzF7aWmSUEB2IOmiZbzw=="
+        "version": "2.1.5",
+        "tarball": "https://registry.npmjs.org/@yunsoft/yuncms-extensions-sdk/-/yuncms-extensions-sdk-2.1.5.tgz",
+        "integrity": "sha512-KBSMwB/m/CYvS26i/LdAKhxGvdaLn6FidxeaoNiXIIEyl1nBfNUFHdkvCQRy8R4YPmc8LvgNGXTL9GaG9PRKXw=="
       },
       "@yunsoft/yuncms-core": {
-        "version": "2.1.4",
-        "tarball": "https://registry.npmjs.org/@yunsoft/yuncms-core/-/yuncms-core-2.1.4.tgz",
-        "integrity": "sha512-r1CM1wGsngFNfsRQQF79KEXqTdQs8mKjB4i0S7+xGczSw6lMu/inifQSVhEDGI7DSFC0UOTQ7pOOvl34o6zUnQ=="
+        "version": "2.1.5",
+        "tarball": "https://registry.npmjs.org/@yunsoft/yuncms-core/-/yuncms-core-2.1.5.tgz",
+        "integrity": "sha512-L8y9gojHYYBqHjHTLYXs7YyxT+Qnzit7i927TSydL/9ODGSl0E0+sc/b4dV0Rxx2FTxgEo6nPkSvZWk5mILF+Q=="
       },
       "@yunsoft/yuncms-api": {
-        "version": "2.1.4",
-        "tarball": "https://registry.npmjs.org/@yunsoft/yuncms-api/-/yuncms-api-2.1.4.tgz",
-        "integrity": "sha512-nFwL5gy6A4+jsF6lA2QmSk3t+RIhOQzy+NdxDMBlZdWhRWb1QMat5TsDP+evsrmQXt0FknltBehxPw3U3am03A=="
+        "version": "2.1.5",
+        "tarball": "https://registry.npmjs.org/@yunsoft/yuncms-api/-/yuncms-api-2.1.5.tgz",
+        "integrity": "sha512-QjsgrrN4hRKW3psuKLyJ1T6YVVJcf56k8cvqZwn+nj5BroX8gDdkHqrDVLDKsvTwwMo4X6hhPnNrOrD46+FG/Q=="
       },
       "@yunsoft/yuncms": {
-        "version": "2.1.4",
-        "tarball": "https://registry.npmjs.org/@yunsoft/yuncms/-/yuncms-2.1.4.tgz",
-        "integrity": "sha512-t93q+Go8NpMkOW25KMiMRle3Nc9xNcFI1BOCaEYCvH5pmgHIRsY7ZWV7t7hN5HDU4TgIDUsVQY1dkuzgLsSOVg=="
+        "version": "2.1.5",
+        "tarball": "https://registry.npmjs.org/@yunsoft/yuncms/-/yuncms-2.1.5.tgz",
+        "integrity": "sha512-qt9xfDEG68Tjx6hqWLXqxHvUCA3MN71i5o7GNqRmW9RukIzHI9q6BS6JaN4wQtSk4eyFyqFfm3TNWgYruH8KIQ=="
       }
     }
   },

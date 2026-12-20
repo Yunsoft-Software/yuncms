@@ -6,6 +6,10 @@ This is the user, administrator, operator and integration reference for YunCMS. 
 
 Follow [Getting Started](getting-started.md) from an empty directory to a running Studio, first collection, restricted role and authenticated API request.
 
+## YunCMS 2.1.5 release guide
+
+The release guide covers installation, the managed upgrade path, and application and audit log settings for YunCMS 2.1.5. [English](yuncms-docs-2.1.5/locales/en/overview.md) · [Türkçe](yuncms-docs-2.1.5/locales/tr/overview.md) · [Bundle manifest](yuncms-docs-2.1.5/manifest.json)
+
 ## Versioned release guides (`YunCMS 2.1.4`)
 
 Distribution-ready bilingual user and installation guides verified against the published `YunCMS 2.1.4` release (`v2.1.4`, commit `6bb66f3fdfefe2f27bde7c2d96f9c494d1c2c45e`), with localized browser screenshots captured from the verified release tarballs using synthetic data:

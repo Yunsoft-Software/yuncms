@@ -1,0 +1,57 @@
+{
+  "schemaVersion": 1,
+  "product": "yuncms",
+  "version": "2.1.5",
+  "sourceRepo": "Yunsoft-Software/yuncms",
+  "sourceCommit": "d2afb5a7453f70970399cabdb1530dd020e6fb99",
+  "verifiedAt": "2026-12-20T17:01:20.457Z",
+  "defaultPage": "overview",
+  "locales": {
+    "en": {
+      "title": "YunCMS 2.1.5 release guide",
+      "summary": "Installation, upgrades and logging settings for YunCMS 2.1.5.",
+      "sections": [
+        {
+          "id": "installation-and-setup",
+          "title": "Release and setup",
+          "pages": [
+            "overview"
+          ]
+        }
+      ]
+    },
+    "tr": {
+      "title": "YunCMS 2.1.5 sürüm kılavuzu",
+      "summary": "YunCMS 2.1.5 için kurulum, güncelleme ve günlük ayarları.",
+      "sections": [
+        {
+          "id": "installation-and-setup",
+          "title": "Sürüm ve kurulum",
+          "pages": [
+            "overview"
+          ]
+        }
+      ]
+    }
+  },
+  "pages": [
+    {
+      "slug": "overview",
+      "section": "installation-and-setup",
+      "order": 1,
+      "locales": {
+        "en": {
+          "title": "YunCMS 2.1.5 release guide",
+          "summary": "Installation, upgrades and logging settings for YunCMS 2.1.5.",
+          "file": "locales/en/overview.md"
+        },
+        "tr": {
+          "title": "YunCMS 2.1.5 sürüm kılavuzu",
+          "summary": "YunCMS 2.1.5 için kurulum, güncelleme ve günlük ayarları.",
+          "file": "locales/tr/overview.md"
+        }
+      }
+    }
+  ],
+  "screenshots": []
+}
