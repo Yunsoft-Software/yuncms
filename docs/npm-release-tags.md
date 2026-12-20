@@ -1,9 +1,8 @@
-# npm release tag maintenance
+# npm Trusted Publishing
 
-The `npm-release-tags` workflow removes the temporary `release-X-Y-Z` tag after
-all four YunCMS npm packages have `latest` at `X.Y.Z`. Its default is off. A
-maintainer triggers it on the default branch with the verified release version.
-CircleCI obtains a short-lived identity for the npm registry. [npm Trusted Publishing](https://docs.npmjs.com/trusted-publishers/#managing-dist-tags-with-trusted-publishing)
+CircleCI obtains a short-lived npm identity for publication and tag management.
+The publish and tag maintenance workflows both require an explicit trigger on
+`main`. [npm Trusted Publishing](https://docs.npmjs.com/trusted-publishers/)
 
 ## CircleCI Cloud setup
 
@@ -15,8 +14,7 @@ CircleCI obtains a short-lived identity for the npm registry. [npm Trusted Publi
    Record its context ID. [CircleCI context restrictions](https://circleci.com/docs/guides/deploy/deploy-to-npm-registry/#3-lock-it-down-with-protected-contexts)
 3. In each package's npm settings, add a CircleCI trusted publisher with those
    IDs and VCS origin `github.com/Yunsoft-Software/yuncms`. Select
-   **Allow npm dist-tag**, and grant only the permissions needed by the
-   configured workflow. A maintainer completes npm's interactive 2FA when
+   **Allow npm publish** and **Allow npm dist-tag**. A maintainer completes npm's interactive 2FA when
    saving the trust. The registry grants tag management at package scope, so
    keep the project and context restrictions in place. [npm registry API](https://api-docs.npmjs.com/)
 
@@ -28,6 +26,29 @@ future releases. [Trusted publisher configuration expiry](https://docs.npmjs.com
 The npm packages are `@yunsoft/yuncms-extensions-sdk`, `@yunsoft/yuncms-core`,
 `@yunsoft/yuncms-api`, and `@yunsoft/yuncms`. The job uses Node.js 24 and npm
 11.21.0 for OIDC dist-tag support.
+
+## Publish a release
+
+Complete the release validation and review the current GitHub issues. Trigger
+the CircleCI pipeline on `main` with the following parameters.
+
+| Parameter | Value |
+| --- | --- |
+| `publish-npm-release` | `true` |
+| `npm-release-version` | New workspace version, for example `2.1.5` |
+| `npm-previous-version` | Previous `latest` version, for example `2.1.4` |
+| `npm-release-commit` | Full Git SHA of the validated release |
+
+The job tests and builds that checkout, publishes through `release-X-Y-Z`, and
+verifies the downloaded bytes of all four tarballs before promoting `latest`.
+It removes its temporary tags after promotion. To resume an interrupted run,
+use the same commit and parameters. The job compares existing tarballs against
+the packed artifacts before continuing.
+
+CircleCI’de `main` için doğrulanan commit ve sürüm bilgileriyle yayın işini
+başlatın. Dört paketin içeriği registry’den doğrulandıktan sonra `latest`
+güncellenir. Yarım kalan bir çalışmayı aynı commit ve parametrelerle yeniden
+başlatabilirsiniz.
 
 ## Clean up a release
 

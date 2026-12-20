@@ -1,16 +1,16 @@
 import { execFileSync } from 'node:child_process';
 import { setTimeout as delay } from 'node:timers/promises';
 
-const registry = 'https://registry.npmjs.org';
+export const registry = 'https://registry.npmjs.org';
 const stableVersion = /^(?:0|[1-9]\d*)\.(?:0|[1-9]\d*)\.(?:0|[1-9]\d*)$/;
-const packages = [
+export const packages = [
   '@yunsoft/yuncms-extensions-sdk',
   '@yunsoft/yuncms-core',
   '@yunsoft/yuncms-api',
   '@yunsoft/yuncms',
 ];
 
-function releaseTag(version) {
+export function releaseTag(version) {
   if (!stableVersion.test(version)) throw new Error('Expected a stable release version such as 2.1.3.');
   return `release-${version.replaceAll('.', '-')}`;
 }
@@ -30,11 +30,11 @@ export function planReleaseTagCleanup(version, tagsByPackage) {
 
 export function requireCircleCiOidc(env) {
   if (env.CIRCLECI !== 'true' || env.CIRCLE_BRANCH !== 'main' || !env.NPM_ID_TOKEN) {
-    throw new Error('Removal requires the CircleCI main-branch job with an npm OIDC identity.');
+    throw new Error('This operation requires the CircleCI main-branch job with an npm OIDC identity.');
   }
 }
 
-async function readTags(name) {
+export async function readTags(name) {
   const response = await fetch(`${registry}/-/package/${encodeURIComponent(name)}/dist-tags`, {
     cache: 'no-store',
     signal: AbortSignal.timeout(15_000),
