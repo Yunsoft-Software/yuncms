@@ -41,3 +41,14 @@ test('logger level threshold drops lower-priority messages', () => {
   assert.equal(output.chunks.length, 1);
   assert.match(output.chunks[0], /"level":"warn"/);
 });
+
+test('silent logger emits nothing to stdout or stderr', () => {
+  const output = capture();
+  const errorOutput = capture();
+  const logger = createJsonLogger({ level: 'silent', output, errorOutput });
+
+  for (const level of ['debug', 'info', 'warn', 'error']) logger[level]('suppressed');
+
+  assert.deepEqual(output.chunks, []);
+  assert.deepEqual(errorOutput.chunks, []);
+});

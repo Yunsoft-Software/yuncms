@@ -11,6 +11,7 @@ import {
   PermissionsService, RolesService, SchemaCache, UsersService, SmtpMailer, createJsonLogger, withAdvisoryLock,
 } from '@yunsoft/yuncms-core';
 import { createApp } from '../../../packages/api/src/app.js';
+import { registerInternalAudit } from '../../../packages/api/src/audit-hooks.js';
 import { loadExtensionRuntime } from '../../../packages/api/src/extensions/runtime.js';
 import { createAiFlowOperation } from '../../../packages/api/src/flows/ai-operation.js';
 import { FlowRuntime } from '../../../packages/api/src/flows/runtime.js';
@@ -44,6 +45,7 @@ const root = await mkdtemp(join(tmpdir(), 'yuncms-flows-browser-'));
 const logPath = join(root, 'server.jsonl'), logStream = createWriteStream(logPath, { flags: 'a' });
 const cache = new SchemaCache({ versionCheckTtlMs: 0 }), logger = createJsonLogger({ output: logStream, errorOutput: logStream });
 const emitter = new HookEmitter({ logger }), services = createCoreServiceRegistry().toObject();
+registerInternalAudit({ emitter, services, database: pool, logger, enabled: config.audit.enabled });
 const storage = createStorageRegistry({ local: new LocalStorageDriver({ root }) });
 const basic = { database: pool, accountability }, roleIds = [], userIds = [];
 const collection = 'browser_flow_records';

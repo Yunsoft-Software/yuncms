@@ -1,7 +1,8 @@
 import { createSystemAccountability } from '@yunsoft/yuncms-core';
 import { INTERNAL_AUDIT_EVENTS } from './audit-events.js';
 
-export function registerInternalAudit({ emitter, services, database, logger }) {
+export function registerInternalAudit({ emitter, services, database, logger, enabled = true }) {
+  if (!enabled) return;
   const AuditService = services.AuditService;
   const systemAccountability = createSystemAccountability();
   for (const event of INTERNAL_AUDIT_EVENTS) {

@@ -126,7 +126,7 @@ async function start() {
   const aiRouter = createAiRouter({ assistant: aiAssistant, settingsStore: aiSettingsStore });
   const mcpSettingsStore = new McpSettingsStore({ database: pool });
   mailer?.setEmitter(emitter);
-  registerInternalAudit({ emitter, services, database: pool, logger });
+  registerInternalAudit({ emitter, services, database: pool, logger, enabled: config.audit.enabled });
   const automationOptions = { featurePolicy, assistant: aiAssistant, settingsStore: aiSettingsStore, schemaCache };
   const automations = new AiAutomationsService({ ...automationOptions, database: pool,
     accountability: createSystemAccountability(), services, emitter, storage, logger });

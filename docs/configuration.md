@@ -16,7 +16,7 @@ TRUST_PROXY_HOPS=0
 
 - `HOST` — interface the API binds to.
 - `PORT` — HTTP port.
-- `LOG_LEVEL` — application log verbosity.
+- `LOG_LEVEL` controls structured application output. The default is `info`. Set it to `silent` to suppress all levels, including errors.
 - `STUDIO_ORIGIN` — canonical Studio origin. Studio is normally served by the API on the same origin. When it is served separately, YunCMS accepts CORS requests from exactly this origin and permits `GET`, `POST`, `PUT`, `PATCH`, `DELETE` and `OPTIONS` preflights.
 Endpoint extensions that deliberately serve another website may own their scoped preflight policy with [`customCors`](extensions.md#cross-origin-endpoint-requests); this does not broaden the native Studio-origin policy.
 
@@ -341,15 +341,24 @@ MCP is not configured through environment variables. An Administrator manages it
 
 See [MCP](mcp.md) before exposing this endpoint outside a trusted network.
 
-## Audit retention
+## Audit logging and retention
 
 ```env
+AUDIT_LOG_ENABLED=true
 AUDIT_RETENTION_DAYS=90
 AUDIT_CLEANUP_BATCH_SIZE=1000
 AUDIT_CLEANUP_MAX_BATCHES=100
 ```
 
+Set `AUDIT_LOG_ENABLED=false` and restart YunCMS to stop new native audit entries in `yuncms_audit_log`. Set it back to `true` to resume recording. Administrators can still read existing entries and request cleanup. The audit setting is independent of application log output, managed system fields, Content History and Flow run history.
+
 Cleanup only runs when explicitly invoked. These settings define its default retention and bounded batch behavior.
+
+### Günlük ayarları
+
+Uygulamanın standart çıktı ve hata akışındaki yapılandırılmış günlüklerini kapatmak için `LOG_LEVEL=silent`, varsayılan düzeye dönmek için `LOG_LEVEL=info` kullanın. Yeni yerleşik denetim kayıtlarının veritabanına yazılmasını durdurmak için `AUDIT_LOG_ENABLED=false`, yeniden başlatmak için `AUDIT_LOG_ENABLED=true` kullanın. Ayar değişikliklerinden sonra YunCMS’i yeniden başlatın.
+
+Yöneticiler mevcut denetim kayıtlarını okuyabilir ve temizlemeyi başlatabilir. Sistem alanları, İçerik Geçmişi ve Flow çalışma geçmişi kendi ayarlarını kullanır. Compose ile `YUNCMS_LOG_LEVEL` ve `YUNCMS_AUDIT_LOG_ENABLED` değişkenlerini ayarlayın ve `docker compose up -d yuncms` ile uygulama kapsayıcısını yeniden oluşturun.
 
 ## CLI command timeouts
 

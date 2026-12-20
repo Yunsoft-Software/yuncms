@@ -174,4 +174,56 @@ test('native authorization lifecycle writes production audit only after commit w
     assert.equal((await auditFor(grant.id, 'permissions.update')).length, 3);
   });
   assert.deepEqual(auditErrors, []);
+
+  await t.test('disabling audit writes preserves stored audit entries and allows native mutations', async t => {
+    const disabledConfig = loadConfig({ ...process.env, AUDIT_LOG_ENABLED: 'false' });
+    const disabledEmitter = new HookEmitter({ logger });
+    registerInternalAudit({
+      emitter: disabledEmitter,
+      services: createCoreServiceRegistry().toObject(),
+      database: pool,
+      logger,
+      enabled: disabledConfig.audit.enabled,
+    });
+    const app = createApp({ pool, config: disabledConfig, schemaCache: cache, storage, emitter: disabledEmitter, logger });
+    const disabledServer = await new Promise(resolve => {
+      const instance = app.listen(0, '127.0.0.1', () => resolve(instance));
+    });
+    t.after(() => new Promise(resolve => disabledServer.close(resolve)));
+    const origin = `http://127.0.0.1:${disabledServer.address().port}`;
+    const login = await fetch(`${origin}/auth/login`, {
+      method: 'POST',
+      headers: { 'content-type': 'application/json' },
+      body: JSON.stringify({ email: admin.email, password }),
+    });
+    assert.equal(login.status, 200);
+    const headers = {
+      authorization: `Bearer ${(await login.json()).data.access_token}`,
+      'content-type': 'application/json',
+    };
+
+    const history = new AuditService(basic);
+    await history.record({ action: 'schema.collection.update', collection, itemKey: collection });
+    auditKeys.add(collection);
+    const existingIds = (await history.readMany({ collection })).map(entry => entry.id);
+    const role = await fetch(`${origin}/roles`, {
+      method: 'POST', headers, body: JSON.stringify({ name: `Audit disabled ${run}` }),
+    });
+    assert.equal(role.status, 201);
+    const { data: createdRole } = await role.json();
+    roleIds.push(createdRole.id);
+    auditKeys.add(createdRole.id);
+    assert.deepEqual(await auditFor(createdRole.id, 'roles.create'), []);
+
+    const schemaChange = await fetch(`${origin}/schema/collections/${collection}`, {
+      method: 'PATCH', headers, body: JSON.stringify({ note: 'Updated with audit disabled' }),
+    });
+    assert.equal(schemaChange.status, 200);
+    assert.equal((await schemaChange.json()).data.note, 'Updated with audit disabled');
+    const response = await fetch(`${origin}/audit?collection=${collection}`, { headers });
+    assert.equal(response.status, 200);
+    const { data: entries } = await response.json();
+    assert.deepEqual(entries.map(entry => entry.id), existingIds);
+    assert.equal((await fetch(`${origin}/audit?collection=${collection}`)).status, 403);
+  });
 });

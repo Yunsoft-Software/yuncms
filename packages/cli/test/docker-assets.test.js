@@ -77,6 +77,8 @@ test('Compose keeps MySQL and YunCMS state persistent and pins the current YunCM
   assert.match(dockerEnv, new RegExp(`YUNCMS_IMAGE=yunsoftofficial/yuncms:${workspace.version.replaceAll('.', '\\.')}`));
   assert.match(dockerEnv, /YUNCMS_DB_PASSWORD=replace-/);
   assert.match(dockerEnv, /YUNCMS_DB_ROOT_PASSWORD=replace-/);
+  assert.match(compose, /AUDIT_LOG_ENABLED: \$\{YUNCMS_AUDIT_LOG_ENABLED:-true\}/);
+  assert.match(dockerEnv, /^YUNCMS_AUDIT_LOG_ENABLED=true$/m);
 });
 
 test('Docker build command uses versioned and latest tags and multi-platform publishing', () => {

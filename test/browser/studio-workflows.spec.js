@@ -161,6 +161,11 @@ test('role and user management persist native permissions, status changes, sessi
     await page.getByLabel('Name', { exact: true }).fill('Native workflow ' + suffix);
     role = await mutation(page, '/roles', 'POST', () => page.getByRole('button', { name: 'Create role', exact: true }).click());
     await expect(page).toHaveURL(new RegExp(`#/roles/${role.id}$`));
+    const auditResponse = await request.get('/audit?collection=yuncms_roles', { headers });
+    expect(auditResponse.status()).toBe(200);
+    const { data: auditEntries } = await auditResponse.json();
+    expect(auditEntries.some(entry => entry.action === 'roles.create' && entry.item_key === role.id))
+      .toBe(loadConfig(process.env).audit.enabled);
     await page.getByLabel('Role name', { exact: true }).fill('Renamed workflow ' + suffix);
     await mutation(page, '/roles/' + role.id, 'PATCH', () => page.getByRole('button', { name: 'Save name', exact: true }).click());
     await page.reload(); await expect(page.getByLabel('Role name', { exact: true })).toHaveValue('Renamed workflow ' + suffix);

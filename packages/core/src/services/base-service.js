@@ -16,6 +16,7 @@ export class BaseService {
     permissionCache = null,
     requestId = null,
     authConfig = null,
+    auditEnabled = true,
     featurePolicy = null,
   } = {}) {
     requireAccountability(accountability);
@@ -30,6 +31,7 @@ export class BaseService {
     this.permissionCache = permissionCache;
     this.requestId = requestId;
     this.authConfig = authConfig;
+    this.auditEnabled = auditEnabled;
     this.featurePolicy = featurePolicy;
   }
 }

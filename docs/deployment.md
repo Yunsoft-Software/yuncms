@@ -94,17 +94,18 @@ The service never automatically deletes DB metadata merely because the storage o
 
 If SMTP is configured, `SMTP_HOST` and `SMTP_FROM` are required together. Temporary SMTP unavailability does not stop the whole API from starting.
 
-## Audit retention
+## Audit logging and retention
 
 Defaults:
 
 ```text
+AUDIT_LOG_ENABLED=true
 AUDIT_RETENTION_DAYS=90
 AUDIT_CLEANUP_BATCH_SIZE=1000
 AUDIT_CLEANUP_MAX_BATCHES=100
 ```
 
-These values configure an explicit cleanup request; they do **not** schedule automatic deletion.
+`AUDIT_LOG_ENABLED=false` stops new audit rows when the server restarts. Retention and batch settings apply to explicit cleanup requests.
 
 Run `POST /audit/cleanup` from an authenticated administrator/operator workflow when retention cleanup is desired. Cleanup uses bounded batches so one request does not attempt an unbounded table delete.
 

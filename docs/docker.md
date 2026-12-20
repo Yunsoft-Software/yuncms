@@ -87,6 +87,8 @@ The provided stack sets the minimum container-specific values:
 
 Add other documented environment variables under `services.yuncms.environment` or through a Compose `env_file`. See [Configuration](configuration.md) for Redis, S3-compatible storage, SMTP, external authentication, rate limits and proxy settings.
 
+Set `YUNCMS_LOG_LEVEL=silent` to suppress structured server output, or `YUNCMS_AUDIT_LOG_ENABLED=false` to pause new database audit entries. Apply the settings with `docker compose up -d yuncms`. The defaults are `info` and `true`.
+
 For an HTTPS deployment, set `YUNCMS_PUBLIC_URL` to the external origin and `YUNCMS_TRUST_PROXY_HOPS` to the exact proxy-hop count. Do not expose the MySQL service port publicly.
 
 ## Persistent state

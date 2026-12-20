@@ -31,6 +31,16 @@ test('loadConfig uses stable defaults and parses numeric values', () => {
   assert.equal(config.database.host, '127.0.0.1');
 });
 
+test('audit writes are enabled by default and can be disabled independently of process logging', () => {
+  const defaults = loadConfig({});
+  assert.equal(defaults.audit.enabled, true);
+  assert.equal(defaults.logging.level, 'info');
+  assert.equal(loadConfig({ AUDIT_LOG_ENABLED: '0' }).audit.enabled, false);
+  assert.equal(loadConfig({ LOG_LEVEL: 'silent' }).audit.enabled, true);
+  assert.equal(loadConfig({ AUDIT_LOG_ENABLED: 'false' }).logging.level, 'info');
+  assert.throws(() => loadConfig({ AUDIT_LOG_ENABLED: 'maybe' }), /Expected boolean/);
+});
+
 test('raw provider observations require an explicit server-only opt-in', () => {
   assert.equal(loadConfig({}).ai.providerObservationsEnabled, false);
   assert.equal(loadConfig({ AI_PROVIDER_OBSERVATIONS_ENABLED: '0' }).ai.providerObservationsEnabled, false);

@@ -65,6 +65,7 @@ export class AuditService extends BaseService {
     ip = null,
     payload = null,
   } = {}) {
+    if (!this.auditEnabled) return null;
     if (typeof action !== 'string' || !action.trim() || action.length > 32) {
       throw auditError('INVALID_AUDIT_EVENT', 'Audit action is required and must not exceed 32 characters');
     }

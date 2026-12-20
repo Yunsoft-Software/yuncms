@@ -613,7 +613,7 @@ GET  /audit
 POST /audit/cleanup
 ```
 
-Audit access and cleanup are privileged operations. Retention and cleanup batch limits are configurable. Schema/data/file/auth lifecycle events record request ids and relevant resource metadata without intentionally exposing plaintext credentials.
+Audit access and cleanup are privileged operations. Retention and cleanup batch limits are configurable. Native audit events record request IDs and resource metadata with sensitive values redacted. With `AUDIT_LOG_ENABLED=false`, new audit entries are paused and existing entries remain available through this API.
 
 # AI assistant
 

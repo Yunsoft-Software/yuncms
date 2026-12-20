@@ -1,6 +1,6 @@
 import { redactAuditValue } from './services/audit-service.js';
 
-const LEVELS = Object.freeze({ debug: 10, info: 20, warn: 30, error: 40 });
+const LEVELS = Object.freeze({ debug: 10, info: 20, warn: 30, error: 40, silent: Infinity });
 
 function normalizeError(error) {
   if (!(error instanceof Error)) return error;
@@ -31,7 +31,7 @@ export function createJsonLogger({
   errorOutput = process.stderr,
   now = () => new Date(),
 } = {}) {
-  const threshold = LEVELS[level] ?? LEVELS.info;
+  const threshold = Object.hasOwn(LEVELS, level) ? LEVELS[level] : LEVELS.info;
 
   function write(logLevel, message, meta) {
     if (LEVELS[logLevel] < threshold) return;
