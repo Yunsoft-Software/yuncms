@@ -586,6 +586,27 @@ test('real MySQL and HTTP enforce M2O relational filters across permissions, cal
     assert.deepEqual(publicList.data.map((row) => row.id), [pubEn.id, pubTr.id]);
     assert.equal(publicList.meta.total_count, 2);
 
+    const aggregateQuery = new URLSearchParams({
+      aggregate: JSON.stringify({ count: '*' }),
+      groupBy: 'languages_code',
+    });
+    const groupUrl = `${origin}/items/${names.translations}`;
+    const groupedRes = await fetch(`${groupUrl}?${aggregateQuery}`);
+    assert.equal(groupedRes.status, 200);
+    assert.deepEqual((await groupedRes.json()).data.map(row => row.languages_code).sort(), ['en', 'tr']);
+
+    aggregateQuery.set('aggregate', JSON.stringify({ count: Array(20).fill('*') }));
+    aggregateQuery.set('limit', '500');
+    aggregateQuery.set('filter', JSON.stringify({
+      _or: Array.from({ length: 22 }, () => ({ articles_id: { status: { _eq: 'published' } } })),
+    }));
+    const costlyRes = await fetch(`${groupUrl}?${aggregateQuery}`);
+    assert.equal(costlyRes.status, 400);
+    const [costError] = (await costlyRes.json()).errors;
+    assert.equal(costError.code, 'QUERY_COST_LIMIT');
+    assert.match(costError.message, /^Query cost \d+ exceeds limit 2000$/);
+    assert.equal(costError.request_id, costlyRes.headers.get('x-request-id'));
+
     assert.equal((await fetch(`${origin}/items/${names.translations}/${pubTr.id}`)).status, 200);
     assert.equal((await fetch(`${origin}/items/${names.translations}/${draftTr.id}`)).status, 404);
 

@@ -32,6 +32,7 @@ test('typed errors cannot override native error-code statuses', () => {
 
 test('known client errors map to stable http statuses', () => {
   assert.equal(statusForError({ code: 'INVALID_QUERY' }), 400);
+  assert.equal(statusForError({ code: 'QUERY_COST_LIMIT' }), 400);
   assert.equal(statusForError({ code: 'FILE_MIME_MISMATCH' }), 400);
   assert.equal(statusForError({ code: 'FORBIDDEN' }), 403);
   assert.equal(statusForError({ code: 'SYSTEM_COLLECTION_USE_DEDICATED_SERVICE' }), 403);

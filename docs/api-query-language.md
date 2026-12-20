@@ -40,6 +40,10 @@ Unauthenticated requests use the Public role. Public access is deny-by-default u
 
 Unknown parameters are rejected with `INVALID_QUERY` rather than ignored.
 
+If the combined query cost exceeds the server limit, the API returns HTTP 400 with code `QUERY_COST_LIMIT`. Reduce the page size, simplify relation filters or split aggregate calculations across requests.
+
+Toplam sorgu maliyeti sunucu sınırını aşarsa API, HTTP 400 ve `QUERY_COST_LIMIT` döndürür. Sayfa boyutunu küçültebilir, ilişki filtrelerini sadeleştirebilir veya toplam hesaplarını ayrı isteklere bölebilirsiniz.
+
 `limit` and `offset` each accept one numeric value (a number in service calls or a numeric string in REST queries). Repeated query parameters, arrays, objects and booleans are rejected with HTTP 400 `INVALID_QUERY`. Omitted or empty values use the defaults: `limit=100`, `offset=0`.
 
 ## Fields
